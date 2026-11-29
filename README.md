@@ -11,8 +11,13 @@ El diseño relacional usa SQL Server. El modelo documental inicial se mantiene e
 | `05_Verificacion/` | Comprobaciones de C1–C4 e inventario del catálogo. |
 | `06_Modelos_ERD/` | Modelos lógico y físico editables y sus vistas PNG. |
 | `07_Modelo_Documental/` | Modelo documental inicial de Hackolade. |
+| `08_Carga_Datos_SQL/` | Carga relacional v2, verificador, plan y resumen de ejecución. |
 | `docker/` | Compose, plantilla de variables y guía de MongoDB local. |
 | `CONTROL_VERSIONES_TB2.md` | Historial técnico de las correcciones y los modelos. Sus referencias a respaldos y evidencias locales se conservan para la revisión académica. |
+
+## Carga relacional validada
+
+La etapa 2B verificó **187 registros ficticios en 18 tablas** en una base de prueba aislada. El DML v2 se conserva deshabilitado por defecto. El plan documenta el diseño previo a la ejecución y el resumen registra los resultados aprobados. [Resumen de validación](08_Carga_Datos_SQL/Resumen_Validacion_Carga_SQL.md) · [Plan de carga](08_Carga_Datos_SQL/Plan_Carga_Datos_TB2.md)
 
 ## Commits
 

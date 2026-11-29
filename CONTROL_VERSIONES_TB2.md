@@ -44,3 +44,7 @@ Los CHECK de C1 y C4 se conservan en SQL. El formato nativo de ERD Editor carece
 ## Cierre técnico
 
 Las cuatro correcciones están aprobadas a nivel de implementación. La instalación limpia confirmó 18 tablas, 127 columnas y 88 restricciones con las cuatro correcciones activas. Queda pendiente la revisión del paquete de cierre por el arquitecto. [Reporte de cierre](05_Verificacion/Reporte_Cierre_Tecnico_TB2.md)
+
+## Carga relacional v2 · Etapas 2B y 2C
+
+El arquitecto aprobó la ejecución controlada en `HackaHub_TB2_Carga_Prueba`. Se confirmaron 187 filas, 18 tablas, 88 restricciones, 29 verificaciones de integridad referencial y seis resultados recalculados. El DML versionado conserva `@HabilitarCarga = 0`. [Resumen técnico](08_Carga_Datos_SQL/Resumen_Validacion_Carga_SQL.md)
