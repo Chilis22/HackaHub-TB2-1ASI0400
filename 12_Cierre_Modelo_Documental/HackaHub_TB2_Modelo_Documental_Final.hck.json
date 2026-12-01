@@ -1,0 +1,2185 @@
+{
+  "modelName": "HackaHub TB2 - Modelo Documental",
+  "collections": [
+    {
+      "collectionName": "hackathons",
+      "type": "object",
+      "properties": [
+        {
+          "code": "",
+          "name": "_id",
+          "isActivated": true,
+          "type": "objectId",
+          "description": "Identificador único de raíz en MongoDB.",
+          "GUID": "86379f4b-ca15-4ebd-95e2-69fc146aafb3",
+          "required": true,
+          "childRelationships": [
+            "f45f0432-28d2-4caa-b73d-e0e567f4fe98",
+            "74004fcc-3bd9-4e2d-9397-18168aa94524"
+          ]
+        },
+        {
+          "code": "",
+          "name": "hackathonSql",
+          "isActivated": true,
+          "type": "numeric",
+          "description": "ID SQL de hackathon.",
+          "mode": "integer32",
+          "GUID": "b9bf8323-0f5e-43e6-b98d-3cbee935d1ab",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "versionEsquema",
+          "isActivated": true,
+          "type": "numeric",
+          "description": "Revisión de la estructura documental.",
+          "mode": "integer32",
+          "GUID": "f34ff94a-4d62-4ba0-a312-a386758d2a1f",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "nombre",
+          "isActivated": true,
+          "type": "string",
+          "description": "Nombre mostrado en su contexto.",
+          "GUID": "88965e1b-1be0-47fe-89b7-006e2df431f9",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "descripcion",
+          "isActivated": true,
+          "type": "string",
+          "description": "Descripción de negocio del elemento.",
+          "GUID": "c8a2dcce-b6a0-463a-90d1-8c7a6c33c85b",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "estado",
+          "isActivated": true,
+          "type": "string",
+          "description": "Estado operativo del elemento.",
+          "GUID": "9e436b47-c37f-4c08-a610-9e92902f117d",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "fechaInicio",
+          "isActivated": true,
+          "type": "string",
+          "description": "Día civil ISO de inicio.",
+          "GUID": "25853668-a1ba-4001-afb5-bb1a77eb3827",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "fechaFin",
+          "isActivated": true,
+          "type": "string",
+          "description": "Día civil ISO de fin.",
+          "GUID": "05ccfc3b-4a6d-441e-9f46-ee2e0a5e0340",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "fechaRegistro",
+          "isActivated": true,
+          "type": "date",
+          "primaryKey": false,
+          "description": "Fecha de registro en evento, como instante UTC.",
+          "GUID": "ef750d05-66b7-4beb-a57a-d3777b944152",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "inscripcion",
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "code": "",
+              "name": "inicio",
+              "isActivated": true,
+              "type": "string",
+              "description": "Primer día civil de inscripción.",
+              "GUID": "ad700787-eb7c-4f79-a01d-ed03b0ba11cc",
+              "required": true
+            },
+            {
+              "code": "",
+              "name": "fin",
+              "isActivated": true,
+              "type": "string",
+              "description": "Último día civil de inscripción.",
+              "GUID": "b0a7fb40-afec-4639-a91e-c7f09012d2c9",
+              "required": true
+            }
+          ],
+          "additionalProperties": true,
+          "description": "Ventana de inscripción en días civiles.",
+          "GUID": "8e1e628e-feb2-46ca-b7c9-ca8c0f7d405d",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "configEquipo",
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "code": "",
+              "name": "minimo",
+              "isActivated": true,
+              "type": "numeric",
+              "description": "Mínimo de integrantes activos.",
+              "mode": "integer32",
+              "GUID": "833fb30c-b912-4f84-9d3a-ad67ba7050fc",
+              "required": true
+            },
+            {
+              "code": "",
+              "name": "maximo",
+              "isActivated": true,
+              "type": "numeric",
+              "description": "Máximo de integrantes activos.",
+              "mode": "integer32",
+              "GUID": "f8ae4069-2001-4225-9e64-c94f3d9b1693",
+              "required": true
+            }
+          ],
+          "additionalProperties": true,
+          "description": "Reglas de tamaño del equipo.",
+          "GUID": "49151b0f-94aa-4c39-9d30-ab89b838a4a4",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "retos",
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "document",
+              "properties": [
+                {
+                  "code": "",
+                  "name": "retoSql",
+                  "isActivated": true,
+                  "type": "numeric",
+                  "description": "ID SQL de reto.",
+                  "mode": "integer32",
+                  "GUID": "26a96846-0ede-432b-aa98-dd01ff33d85b",
+                  "required": true
+                },
+                {
+                  "code": "",
+                  "name": "nombre",
+                  "isActivated": true,
+                  "type": "string",
+                  "description": "Nombre mostrado en su contexto.",
+                  "GUID": "14c96e3a-e062-45fc-b610-f300f2f10c7d",
+                  "required": true
+                },
+                {
+                  "code": "",
+                  "name": "descripcion",
+                  "isActivated": true,
+                  "type": "string",
+                  "description": "Descripción de negocio del elemento.",
+                  "GUID": "d0248d64-4c05-4740-a1fe-6a36f506a8ec",
+                  "required": true
+                },
+                {
+                  "code": "",
+                  "name": "estado",
+                  "isActivated": true,
+                  "type": "string",
+                  "description": "Estado operativo del elemento.",
+                  "GUID": "10768690-6dc0-4782-a7c1-da134eebd9a1",
+                  "required": true
+                }
+              ],
+              "additionalProperties": true,
+              "GUID": "72c659b1-cbb8-4115-a7c6-8ef57729208e",
+              "arrayItem": true
+            }
+          ],
+          "additionalItems": true,
+          "description": "Lista de retos.",
+          "GUID": "2f42206b-4318-4536-9d62-576916fef031",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "fases",
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "document",
+              "properties": [
+                {
+                  "code": "",
+                  "name": "faseSql",
+                  "isActivated": true,
+                  "type": "numeric",
+                  "description": "ID SQL de fase.",
+                  "mode": "integer32",
+                  "GUID": "67256689-008b-459c-9250-7110a7dfab11",
+                  "required": true
+                },
+                {
+                  "code": "",
+                  "name": "nombre",
+                  "isActivated": true,
+                  "type": "string",
+                  "description": "Nombre mostrado en su contexto.",
+                  "GUID": "c1bf0298-9083-4aaa-b4bc-e98467def619",
+                  "required": true
+                },
+                {
+                  "code": "",
+                  "name": "descripcion",
+                  "isActivated": true,
+                  "type": "string",
+                  "description": "Descripción de negocio del elemento.",
+                  "GUID": "00de23f9-608b-4020-934e-379f404289d0",
+                  "required": false
+                },
+                {
+                  "code": "",
+                  "name": "orden",
+                  "isActivated": true,
+                  "type": "numeric",
+                  "description": "Posición del elemento dentro del padre.",
+                  "mode": "integer32",
+                  "GUID": "8bb96926-810b-46b9-a99d-e5745af7ee97",
+                  "required": true
+                },
+                {
+                  "code": "",
+                  "name": "fechaInicio",
+                  "isActivated": true,
+                  "type": "date",
+                  "primaryKey": false,
+                  "description": "Fecha de inicio en fases, como instante UTC.",
+                  "GUID": "01516bf8-3359-4475-aa43-e4cafb0e5145",
+                  "required": true
+                },
+                {
+                  "code": "",
+                  "name": "fechaFin",
+                  "isActivated": true,
+                  "type": "date",
+                  "primaryKey": false,
+                  "description": "Fecha de fin en fases, como instante UTC.",
+                  "GUID": "ae42bd59-0e6d-4644-a6f7-b955a7ac7de1",
+                  "required": true
+                },
+                {
+                  "code": "",
+                  "name": "estado",
+                  "isActivated": true,
+                  "type": "string",
+                  "description": "Estado operativo del elemento.",
+                  "GUID": "6cc34ba8-15b1-4f79-9ebb-4f246c534d36",
+                  "required": true
+                },
+                {
+                  "code": "",
+                  "name": "requisitos",
+                  "isActivated": true,
+                  "type": "array",
+                  "properties": [
+                    {
+                      "hackoladeMeta": {},
+                      "isActivated": true,
+                      "type": "document",
+                      "properties": [
+                        {
+                          "code": "",
+                          "name": "requisitoSql",
+                          "isActivated": true,
+                          "type": "numeric",
+                          "description": "ID SQL de requisito.",
+                          "mode": "integer32",
+                          "GUID": "0ce2ce77-5063-493c-8266-ec49203b9bf9",
+                          "required": true
+                        },
+                        {
+                          "code": "",
+                          "name": "titulo",
+                          "isActivated": true,
+                          "type": "string",
+                          "description": "Título del requisito de la fase.",
+                          "GUID": "017bc78d-95cd-4345-868a-70b96cc11b4a",
+                          "required": true
+                        },
+                        {
+                          "code": "",
+                          "name": "descripcion",
+                          "isActivated": true,
+                          "type": "string",
+                          "description": "Descripción de negocio del elemento.",
+                          "GUID": "16e56d98-9289-4f18-8c3e-0748c6d04130",
+                          "required": true
+                        },
+                        {
+                          "code": "",
+                          "name": "fechaLimite",
+                          "isActivated": true,
+                          "type": "date",
+                          "primaryKey": false,
+                          "description": "Fecha límite en requisitos, como instante UTC.",
+                          "GUID": "ab418ba6-6dc8-4f26-b0bf-d87100ff7e47",
+                          "required": true
+                        },
+                        {
+                          "code": "",
+                          "name": "obligatorio",
+                          "isActivated": true,
+                          "type": "boolean",
+                          "description": "Indica si se exige el requisito.",
+                          "GUID": "85522931-9b63-491d-a543-b86b1bb0595a",
+                          "required": true
+                        },
+                        {
+                          "code": "",
+                          "name": "permiteActualizacion",
+                          "isActivated": true,
+                          "type": "boolean",
+                          "description": "Indica si se admiten nuevas versiones.",
+                          "GUID": "26f0d549-d8b5-4374-8509-4b5d3b42d697",
+                          "required": true
+                        },
+                        {
+                          "code": "",
+                          "name": "estado",
+                          "isActivated": true,
+                          "type": "string",
+                          "description": "Estado operativo del elemento.",
+                          "GUID": "84fb507c-4c70-410f-ac51-eca108c64615",
+                          "required": true
+                        }
+                      ],
+                      "additionalProperties": true,
+                      "GUID": "f08f073e-30e4-4585-9869-4f783637bf67",
+                      "arrayItem": true
+                    }
+                  ],
+                  "additionalItems": true,
+                  "description": "Lista de requisitos.",
+                  "GUID": "cde40312-5e64-45f9-b29f-f2ef90c02787",
+                  "required": true
+                },
+                {
+                  "code": "",
+                  "name": "rubricas",
+                  "isActivated": true,
+                  "type": "array",
+                  "properties": [
+                    {
+                      "hackoladeMeta": {},
+                      "isActivated": true,
+                      "type": "document",
+                      "properties": [
+                        {
+                          "code": "",
+                          "name": "rubricaSql",
+                          "isActivated": true,
+                          "type": "numeric",
+                          "description": "ID SQL de rubrica.",
+                          "mode": "integer32",
+                          "GUID": "9913ee85-c66c-4ae5-8fba-14003e4f0d19",
+                          "required": true
+                        },
+                        {
+                          "code": "",
+                          "name": "revision",
+                          "isActivated": true,
+                          "type": "numeric",
+                          "description": "Revision del bloque rubricas.",
+                          "mode": "integer32",
+                          "GUID": "420d18dd-e66d-4d9f-9999-531b7e996cd5",
+                          "required": true
+                        },
+                        {
+                          "code": "",
+                          "name": "retoSql",
+                          "isActivated": true,
+                          "type": "numeric",
+                          "description": "ID SQL de reto.",
+                          "mode": "integer32",
+                          "GUID": "2238cde3-8e7f-44c6-8b69-c0298bc31461",
+                          "required": false
+                        },
+                        {
+                          "code": "",
+                          "name": "nombre",
+                          "isActivated": true,
+                          "type": "string",
+                          "description": "Nombre mostrado en su contexto.",
+                          "GUID": "a23b8c42-8d4f-40a7-bc93-ec3eb538d055",
+                          "required": true
+                        },
+                        {
+                          "code": "",
+                          "name": "descripcion",
+                          "isActivated": true,
+                          "type": "string",
+                          "description": "Descripción de negocio del elemento.",
+                          "GUID": "e64c7fec-66db-4f09-8ddd-539efd46aaff",
+                          "required": false
+                        },
+                        {
+                          "code": "",
+                          "name": "fechaCreacion",
+                          "isActivated": true,
+                          "type": "date",
+                          "primaryKey": false,
+                          "description": "Fecha de creación en rubricas, como instante UTC.",
+                          "GUID": "24eed440-1209-4d5c-a83d-66a2928e5ba0",
+                          "required": true
+                        },
+                        {
+                          "code": "",
+                          "name": "estado",
+                          "isActivated": true,
+                          "type": "string",
+                          "description": "Estado operativo del elemento.",
+                          "GUID": "8a173d2e-8c41-4362-81b6-ab694b4ad891",
+                          "required": true
+                        },
+                        {
+                          "code": "",
+                          "name": "criterios",
+                          "isActivated": true,
+                          "type": "array",
+                          "properties": [
+                            {
+                              "hackoladeMeta": {},
+                              "isActivated": true,
+                              "type": "document",
+                              "properties": [
+                                {
+                                  "code": "",
+                                  "name": "criterioSql",
+                                  "isActivated": true,
+                                  "type": "numeric",
+                                  "description": "ID SQL de criterio.",
+                                  "mode": "integer32",
+                                  "GUID": "8935b7e6-e684-4fcd-9ac1-ff9328fdda76",
+                                  "required": true
+                                },
+                                {
+                                  "code": "",
+                                  "name": "nombre",
+                                  "isActivated": true,
+                                  "type": "string",
+                                  "description": "Nombre mostrado en su contexto.",
+                                  "GUID": "87bc3a51-e48d-4bc7-a86b-17f5f8169694",
+                                  "required": true
+                                },
+                                {
+                                  "code": "",
+                                  "name": "descripcion",
+                                  "isActivated": true,
+                                  "type": "string",
+                                  "description": "Descripción de negocio del elemento.",
+                                  "GUID": "5e565089-3227-4aca-a07b-ca27f05a01ea",
+                                  "required": false
+                                },
+                                {
+                                  "code": "",
+                                  "name": "ponderacion",
+                                  "isActivated": true,
+                                  "type": "numeric",
+                                  "description": "Peso porcentual del criterio.",
+                                  "mode": "decimal128",
+                                  "GUID": "35ef5ff3-049e-4926-933a-37abd4ebdfe5",
+                                  "required": true
+                                },
+                                {
+                                  "code": "",
+                                  "name": "puntajeMinimo",
+                                  "isActivated": true,
+                                  "type": "numeric",
+                                  "description": "Puntaje mínimo admisible.",
+                                  "mode": "decimal128",
+                                  "GUID": "15719947-b295-4324-809f-fd374763acfd",
+                                  "required": true
+                                },
+                                {
+                                  "code": "",
+                                  "name": "puntajeMaximo",
+                                  "isActivated": true,
+                                  "type": "numeric",
+                                  "description": "Puntaje máximo admisible.",
+                                  "mode": "decimal128",
+                                  "GUID": "2146e3ef-38a6-4120-85a8-d67ed8b43a88",
+                                  "required": true
+                                },
+                                {
+                                  "code": "",
+                                  "name": "orden",
+                                  "isActivated": true,
+                                  "type": "numeric",
+                                  "description": "Posición del elemento dentro del padre.",
+                                  "mode": "integer32",
+                                  "GUID": "649dc372-39fb-40ff-9fd2-794266e4b3fc",
+                                  "required": true
+                                }
+                              ],
+                              "additionalProperties": true,
+                              "GUID": "c4542aa8-19ff-444e-b81d-984762cd4e8e",
+                              "arrayItem": true
+                            }
+                          ],
+                          "additionalItems": true,
+                          "description": "Criterios y rangos de la rúbrica.",
+                          "GUID": "da1fcb36-7047-422a-8310-69c16f07c96c",
+                          "required": true
+                        }
+                      ],
+                      "additionalProperties": true,
+                      "GUID": "a59dfc4a-6a59-4bef-adc5-afefd4578a90",
+                      "arrayItem": true
+                    }
+                  ],
+                  "additionalItems": true,
+                  "description": "Lista de rubricas.",
+                  "GUID": "aa782e95-1f28-4203-acd3-41398845ebcc",
+                  "required": true
+                }
+              ],
+              "additionalProperties": true,
+              "GUID": "7e6856fd-1db3-4778-a9a0-07ee1432b597",
+              "arrayItem": true
+            }
+          ],
+          "additionalItems": true,
+          "description": "Lista de fases.",
+          "GUID": "4ab73d6a-ee7a-4e1c-b2c1-ba796656e832",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "participaciones",
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "document",
+              "properties": [
+                {
+                  "code": "",
+                  "name": "participacionSql",
+                  "isActivated": true,
+                  "type": "numeric",
+                  "description": "ID SQL de participacion.",
+                  "mode": "integer32",
+                  "GUID": "1a375328-bc35-4954-b754-dc7f877aeb4d",
+                  "required": true
+                },
+                {
+                  "code": "",
+                  "name": "personaSql",
+                  "isActivated": true,
+                  "type": "numeric",
+                  "description": "ID SQL de persona.",
+                  "mode": "integer32",
+                  "GUID": "b6d31fdc-9618-4947-917d-2ab5829f270f",
+                  "required": true
+                },
+                {
+                  "code": "",
+                  "name": "nombres",
+                  "isActivated": true,
+                  "type": "string",
+                  "description": "Nombres del bloque participaciones.",
+                  "GUID": "e397d7a1-eb0c-42a6-8688-71dcbddc2ce9",
+                  "required": true
+                },
+                {
+                  "code": "",
+                  "name": "apellidos",
+                  "isActivated": true,
+                  "type": "string",
+                  "description": "Apellidos del bloque participaciones.",
+                  "GUID": "2531a65c-d541-4455-88ee-9a195285c000",
+                  "required": true
+                },
+                {
+                  "code": "",
+                  "name": "tipoRol",
+                  "isActivated": true,
+                  "type": "string",
+                  "description": "Participante, Jurado u Organizador.",
+                  "enum": [
+                    "Participante",
+                    "Jurado",
+                    "Organizador"
+                  ],
+                  "GUID": "b774cd92-7217-4718-a876-28e56e70ee62",
+                  "required": true
+                },
+                {
+                  "code": "",
+                  "name": "estado",
+                  "isActivated": true,
+                  "type": "string",
+                  "description": "Estado operativo del elemento.",
+                  "GUID": "29a20df3-d2c3-4150-9c48-f2734d01f13f",
+                  "required": true
+                },
+                {
+                  "code": "",
+                  "name": "fechaRegistro",
+                  "isActivated": true,
+                  "type": "date",
+                  "primaryKey": false,
+                  "description": "Fecha de registro en participaciones, como instante UTC.",
+                  "GUID": "004d6002-92a8-4553-b851-12e8e3da5ea8",
+                  "required": true
+                }
+              ],
+              "additionalProperties": true,
+              "GUID": "08bafd32-05e3-45df-a812-910a6024303f",
+              "arrayItem": true
+            }
+          ],
+          "additionalItems": true,
+          "description": "Lista de participaciones.",
+          "GUID": "c85b71ab-8e4c-4901-8ddc-65383630f329",
+          "required": true
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "GUID": "67327b02-740d-4868-878a-93b41914e5ab",
+        "properties": []
+      },
+      "isActivated": true,
+      "additionalProperties": true,
+      "validationLevel": "Off",
+      "validationAction": "Warn",
+      "storageEngineName": "WiredTiger",
+      "collectionUsers": [],
+      "indexes": [],
+      "collation": {},
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "576247fd-f80e-4757-b98b-cbac1cdc760b",
+      "code": "hackathons",
+      "$schema": "http://json-schema.org/draft-04/schema#",
+      "bucketId": "117d7e3c-fd9b-4175-94b9-731b0d1aa132"
+    },
+    {
+      "collectionName": "proyectos",
+      "type": "object",
+      "properties": [
+        {
+          "code": "",
+          "name": "_id",
+          "isActivated": true,
+          "type": "objectId",
+          "description": "Identificador único de raíz en MongoDB.",
+          "GUID": "648be23a-f2ca-4226-bd2a-dde6765eabf5",
+          "required": true,
+          "childRelationships": [
+            "3b26bb46-eaa1-41b3-a15c-e985643b8acd"
+          ]
+        },
+        {
+          "code": "",
+          "name": "proyectoSql",
+          "isActivated": true,
+          "type": "numeric",
+          "description": "ID SQL de proyecto.",
+          "mode": "integer32",
+          "GUID": "b5e4ec7b-65fe-4dd8-bb22-9e762130ec62",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "versionEsquema",
+          "isActivated": true,
+          "type": "numeric",
+          "description": "Revisión de la estructura documental.",
+          "mode": "integer32",
+          "GUID": "d0b76dea-bf9c-434e-a8db-de80cc2c5ff8",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "hackathonId",
+          "isActivated": true,
+          "type": "objectId",
+          "description": "Referencia ObjectId a hackathons._id.",
+          "GUID": "04391b6a-9b09-494c-98b6-2b701f703068",
+          "required": true,
+          "relationshipType": "Foreign Key",
+          "error": {},
+          "foreignCollection": "576247fd-f80e-4757-b98b-cbac1cdc760b",
+          "foreignField": [
+            "576247fd-f80e-4757-b98b-cbac1cdc760b",
+            "86379f4b-ca15-4ebd-95e2-69fc146aafb3"
+          ],
+          "parentRelationship": "f45f0432-28d2-4caa-b73d-e0e567f4fe98"
+        },
+        {
+          "code": "",
+          "name": "retoSql",
+          "isActivated": true,
+          "type": "numeric",
+          "description": "ID SQL de reto.",
+          "mode": "integer32",
+          "GUID": "ed9ecf0d-872a-4094-bf32-0cd26174f6f4",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "nombre",
+          "isActivated": true,
+          "type": "string",
+          "description": "Nombre mostrado en su contexto.",
+          "GUID": "d6405d05-e792-42d9-9607-a210e9e1b792",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "descripcion",
+          "isActivated": true,
+          "type": "string",
+          "description": "Descripción de negocio del elemento.",
+          "GUID": "7d9bfcc2-0d9d-42fa-af9f-49d59ee4127f",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "fechaRegistro",
+          "isActivated": true,
+          "type": "date",
+          "primaryKey": false,
+          "description": "Fecha de registro en proyecto, como instante UTC.",
+          "GUID": "b7536147-dcac-4837-962e-a1fa9655799e",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "estado",
+          "isActivated": true,
+          "type": "string",
+          "description": "Estado operativo del elemento.",
+          "GUID": "36c78145-9b6b-44ce-ac29-0a194a2c4821",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "equipo",
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "code": "",
+              "name": "equipoSql",
+              "isActivated": true,
+              "type": "numeric",
+              "description": "ID SQL de equipo.",
+              "mode": "integer32",
+              "GUID": "1ca4103e-2e19-4d2c-b6c3-8fcea1d812d8",
+              "required": true
+            },
+            {
+              "code": "",
+              "name": "nombre",
+              "isActivated": true,
+              "type": "string",
+              "description": "Nombre mostrado en su contexto.",
+              "GUID": "9554b4c7-f83c-4ca3-834b-cef5ecd2b555",
+              "required": true
+            },
+            {
+              "code": "",
+              "name": "fechaCreacion",
+              "isActivated": true,
+              "type": "date",
+              "primaryKey": false,
+              "description": "Fecha de creación en equipo, como instante UTC.",
+              "GUID": "b86413e1-445a-4205-9a81-32658b29cee4",
+              "required": true
+            },
+            {
+              "code": "",
+              "name": "estado",
+              "isActivated": true,
+              "type": "string",
+              "description": "Estado operativo del elemento.",
+              "GUID": "1afed43e-546b-4a66-bbe5-78a2b01aed65",
+              "required": true
+            },
+            {
+              "code": "",
+              "name": "integrantes",
+              "isActivated": true,
+              "type": "array",
+              "properties": [
+                {
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "document",
+                  "properties": [
+                    {
+                      "code": "",
+                      "name": "miembroSql",
+                      "isActivated": true,
+                      "type": "numeric",
+                      "description": "ID SQL de miembro.",
+                      "mode": "integer32",
+                      "GUID": "6bb31ea0-a9b6-49a1-9450-7937e4e8f40d",
+                      "required": true
+                    },
+                    {
+                      "code": "",
+                      "name": "participacionSql",
+                      "isActivated": true,
+                      "type": "numeric",
+                      "description": "ID SQL de participacion.",
+                      "mode": "integer32",
+                      "GUID": "cdaed09f-658f-4271-b8eb-f1c436bebf9a",
+                      "required": true
+                    },
+                    {
+                      "code": "",
+                      "name": "rolEquipo",
+                      "isActivated": true,
+                      "type": "string",
+                      "description": "Función del miembro dentro del equipo.",
+                      "GUID": "deee0807-1df3-4f8b-926b-a5b17167013b",
+                      "required": false
+                    },
+                    {
+                      "code": "",
+                      "name": "fechaIngreso",
+                      "isActivated": true,
+                      "type": "date",
+                      "primaryKey": false,
+                      "description": "Fecha ingreso de integrantes, como instante UTC.",
+                      "GUID": "a77f9c87-8089-4345-936a-317ed22b7170",
+                      "required": true
+                    },
+                    {
+                      "code": "",
+                      "name": "fechaSalida",
+                      "isActivated": true,
+                      "type": "date",
+                      "primaryKey": false,
+                      "description": "Fecha salida de integrantes, como instante UTC.",
+                      "GUID": "da94c37b-d5f8-4698-8e4a-69e9a52e575f",
+                      "required": false
+                    }
+                  ],
+                  "additionalProperties": true,
+                  "GUID": "0cafa812-7daa-4cb4-88e8-6a5e84c215d4",
+                  "arrayItem": true
+                }
+              ],
+              "additionalItems": true,
+              "description": "Lista de integrantes.",
+              "GUID": "0d07aadc-6567-415f-b5a6-0ffe9045b04d",
+              "required": true
+            }
+          ],
+          "additionalProperties": true,
+          "description": "Equipo del bloque proyecto.",
+          "GUID": "924ea59c-57d5-4cad-a324-70a72c378cb5",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "entregas",
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "document",
+              "properties": [
+                {
+                  "code": "",
+                  "name": "faseSql",
+                  "isActivated": true,
+                  "type": "numeric",
+                  "description": "ID SQL de fase.",
+                  "mode": "integer32",
+                  "GUID": "7079a57c-8644-41be-8026-890eab1efa0b",
+                  "required": true
+                },
+                {
+                  "code": "",
+                  "name": "requisitoSql",
+                  "isActivated": true,
+                  "type": "numeric",
+                  "description": "ID SQL de requisito.",
+                  "mode": "integer32",
+                  "GUID": "b1136db4-5960-4838-9d9c-8851c09ebc08",
+                  "required": true
+                },
+                {
+                  "code": "",
+                  "name": "versiones",
+                  "isActivated": true,
+                  "type": "array",
+                  "properties": [
+                    {
+                      "hackoladeMeta": {},
+                      "isActivated": true,
+                      "type": "document",
+                      "properties": [
+                        {
+                          "code": "",
+                          "name": "entregaSql",
+                          "isActivated": true,
+                          "type": "numeric",
+                          "description": "ID SQL de entrega.",
+                          "mode": "integer32",
+                          "GUID": "1e5244c5-876f-4508-ab84-e51d6e75b9ee",
+                          "required": true
+                        },
+                        {
+                          "code": "",
+                          "name": "numeroVersion",
+                          "isActivated": true,
+                          "type": "numeric",
+                          "description": "Número consecutivo de la versión.",
+                          "mode": "integer32",
+                          "GUID": "1464cffe-70f1-4444-a7a4-eebe5667da9f",
+                          "required": true
+                        },
+                        {
+                          "code": "",
+                          "name": "fechaHoraEntrega",
+                          "isActivated": true,
+                          "type": "date",
+                          "primaryKey": false,
+                          "description": "Instante de recepción en versiones, como instante UTC.",
+                          "GUID": "294e106d-5a45-4d0e-9375-c13f470e4d53",
+                          "required": true
+                        },
+                        {
+                          "code": "",
+                          "name": "estado",
+                          "isActivated": true,
+                          "type": "string",
+                          "description": "Estado operativo del elemento.",
+                          "GUID": "9a463d44-3020-4d55-96ad-6b3f2f055c35",
+                          "required": true
+                        },
+                        {
+                          "code": "",
+                          "name": "excepcion",
+                          "isActivated": true,
+                          "type": "document",
+                          "properties": [
+                            {
+                              "code": "",
+                              "name": "motivo",
+                              "isActivated": true,
+                              "type": "string",
+                              "description": "Justificación de la excepción.",
+                              "GUID": "e78ac71a-6e98-420b-a55c-20504d889573",
+                              "required": true
+                            },
+                            {
+                              "code": "",
+                              "name": "autorizadoPorParticipacionSql",
+                              "isActivated": true,
+                              "type": "numeric",
+                              "description": "ID SQL de autorizado por participacion.",
+                              "mode": "integer32",
+                              "GUID": "c1e2ff20-675b-4bc7-a747-069fe1791b4e",
+                              "required": true
+                            },
+                            {
+                              "code": "",
+                              "name": "fechaAutorizacion",
+                              "isActivated": true,
+                              "type": "date",
+                              "primaryKey": false,
+                              "description": "Fecha autorizacion de excepcion, como instante UTC.",
+                              "GUID": "7ef56484-2107-49b7-9076-f6b659f90fe2",
+                              "required": true
+                            }
+                          ],
+                          "additionalProperties": true,
+                          "description": "Motivo y autorización de la versión.",
+                          "GUID": "4302ef43-3310-49f3-889e-f8ff6599c9e3",
+                          "required": false
+                        },
+                        {
+                          "code": "",
+                          "name": "recursos",
+                          "isActivated": true,
+                          "type": "array",
+                          "properties": [
+                            {
+                              "hackoladeMeta": {},
+                              "isActivated": true,
+                              "type": "document",
+                              "properties": [
+                                {
+                                  "code": "",
+                                  "name": "recursoSql",
+                                  "isActivated": true,
+                                  "type": "numeric",
+                                  "description": "ID SQL de recurso.",
+                                  "mode": "integer32",
+                                  "GUID": "3a06eb8d-8649-4265-9632-51a6762fbece",
+                                  "required": true
+                                },
+                                {
+                                  "code": "",
+                                  "name": "nombre",
+                                  "isActivated": true,
+                                  "type": "string",
+                                  "description": "Nombre mostrado en su contexto.",
+                                  "GUID": "815c479e-b01b-4d27-8627-e081b0fd4045",
+                                  "required": true
+                                },
+                                {
+                                  "code": "",
+                                  "name": "tipoRecurso",
+                                  "isActivated": true,
+                                  "type": "string",
+                                  "description": "Categoría del recurso de entrega.",
+                                  "GUID": "ca3aad9a-51a1-42aa-8173-52f14b3c0d0c",
+                                  "required": true
+                                },
+                                {
+                                  "code": "",
+                                  "name": "ubicacion",
+                                  "isActivated": true,
+                                  "type": "string",
+                                  "description": "Enlace al recurso sin binarios.",
+                                  "GUID": "9f2ccb85-8eb3-468b-9beb-2b0f217a8960",
+                                  "required": true
+                                },
+                                {
+                                  "code": "",
+                                  "name": "descripcion",
+                                  "isActivated": true,
+                                  "type": "string",
+                                  "description": "Descripción de negocio del elemento.",
+                                  "GUID": "ed4ec4ed-834e-4b94-92c9-d6c45821cc68",
+                                  "required": false
+                                },
+                                {
+                                  "code": "",
+                                  "name": "fechaRegistro",
+                                  "isActivated": true,
+                                  "type": "date",
+                                  "primaryKey": false,
+                                  "description": "Fecha de registro en recursos, como instante UTC.",
+                                  "GUID": "d7be0169-2eb1-434e-a525-13ec0cfe053c",
+                                  "required": true
+                                }
+                              ],
+                              "additionalProperties": true,
+                              "GUID": "7235f7ab-5deb-48b6-8a4d-9a24c2ac3051",
+                              "arrayItem": true
+                            }
+                          ],
+                          "additionalItems": true,
+                          "description": "Lista de recursos.",
+                          "GUID": "f5f2caf1-94a7-40ef-b952-0aed3d5c20c6",
+                          "required": true
+                        }
+                      ],
+                      "additionalProperties": true,
+                      "GUID": "77e91321-46a9-439f-b079-26aded3b803f",
+                      "arrayItem": true
+                    }
+                  ],
+                  "additionalItems": true,
+                  "description": "Historial de versiones del grupo.",
+                  "minItems": 1,
+                  "GUID": "eedf1bbd-dd51-4714-816f-424227f2ac74",
+                  "required": true
+                }
+              ],
+              "additionalProperties": true,
+              "GUID": "e183f622-ea96-4476-92da-03dbe2de8048",
+              "arrayItem": true
+            }
+          ],
+          "additionalItems": true,
+          "description": "Grupos de entregas por requisito.",
+          "GUID": "9f3e5220-0458-4be3-ae8b-035ec330ffcc",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "resultados",
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "document",
+              "properties": [
+                {
+                  "code": "",
+                  "name": "resultadoSql",
+                  "isActivated": true,
+                  "type": "numeric",
+                  "description": "ID SQL de resultado.",
+                  "mode": "integer32",
+                  "GUID": "95c6952d-1b78-4d43-9a66-0c32c30a323d",
+                  "required": true
+                },
+                {
+                  "code": "",
+                  "name": "faseSql",
+                  "isActivated": true,
+                  "type": "numeric",
+                  "description": "ID SQL de fase.",
+                  "mode": "integer32",
+                  "GUID": "871c931a-e0f5-4078-84ba-3d7fa45ff924",
+                  "required": true
+                },
+                {
+                  "code": "",
+                  "name": "puntajeConsolidado",
+                  "isActivated": true,
+                  "type": "numeric",
+                  "description": "Valor registrado para el proyecto y la fase.",
+                  "mode": "decimal128",
+                  "GUID": "bfbeb0ee-2a2a-4e24-a211-75c04145725f",
+                  "required": true
+                },
+                {
+                  "code": "",
+                  "name": "fechaConsolidacion",
+                  "isActivated": true,
+                  "type": "date",
+                  "primaryKey": false,
+                  "description": "Fecha de consolidación en resultados, como instante UTC.",
+                  "GUID": "8fc019a5-7c81-41d6-b58e-db3c604a4107",
+                  "required": true
+                },
+                {
+                  "code": "",
+                  "name": "fechaPublicacion",
+                  "isActivated": true,
+                  "type": "date",
+                  "primaryKey": false,
+                  "description": "Fecha de publicación en resultados, como instante UTC.",
+                  "GUID": "a1f80518-39a4-44af-82b5-396b6c144ec0",
+                  "required": false
+                },
+                {
+                  "code": "",
+                  "name": "estado",
+                  "isActivated": true,
+                  "type": "string",
+                  "description": "Estado operativo del elemento.",
+                  "GUID": "4ae70b32-679e-48ab-b521-e2c8e7a5b5cb",
+                  "required": true
+                }
+              ],
+              "additionalProperties": true,
+              "GUID": "0fc1c2b4-3400-4c3d-9dfe-20f9d8683ecb",
+              "arrayItem": true
+            }
+          ],
+          "additionalItems": true,
+          "description": "Lista de resultados.",
+          "GUID": "207c7327-8c41-41a6-82f2-bc48638ba870",
+          "required": true
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "GUID": "c82f6992-6fcf-4ce1-9057-d1eb91601025",
+        "properties": []
+      },
+      "isActivated": true,
+      "additionalProperties": true,
+      "validationLevel": "Off",
+      "validationAction": "Warn",
+      "storageEngineName": "WiredTiger",
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "380abb20-5575-4266-98c5-9cacd5cffe37",
+      "code": "proyectos",
+      "$schema": "http://json-schema.org/draft-04/schema#",
+      "bucketId": "117d7e3c-fd9b-4175-94b9-731b0d1aa132"
+    },
+    {
+      "collectionName": "evaluaciones",
+      "type": "object",
+      "properties": [
+        {
+          "code": "",
+          "name": "_id",
+          "isActivated": true,
+          "type": "objectId",
+          "description": "Identificador único de raíz en MongoDB.",
+          "GUID": "a347e997-78bc-4758-b7c1-94df6c728329",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "asignacionSql",
+          "isActivated": true,
+          "type": "numeric",
+          "description": "ID SQL de asignacion.",
+          "mode": "integer32",
+          "GUID": "d0f8f8ad-682e-4900-812c-2db8cb415d96",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "versionEsquema",
+          "isActivated": true,
+          "type": "numeric",
+          "description": "Revisión de la estructura documental.",
+          "mode": "integer32",
+          "GUID": "7f11862a-2b27-4713-99e1-d05bd96785ec",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "proyectoId",
+          "isActivated": true,
+          "type": "objectId",
+          "description": "Referencia ObjectId a proyectos._id.",
+          "GUID": "b38cbb9a-3365-4c9d-9147-028db4629402",
+          "required": true,
+          "relationshipType": "Foreign Key",
+          "error": {},
+          "foreignCollection": "380abb20-5575-4266-98c5-9cacd5cffe37",
+          "foreignField": [
+            "380abb20-5575-4266-98c5-9cacd5cffe37",
+            "648be23a-f2ca-4226-bd2a-dde6765eabf5"
+          ],
+          "parentRelationship": "3b26bb46-eaa1-41b3-a15c-e985643b8acd"
+        },
+        {
+          "code": "",
+          "name": "hackathonId",
+          "isActivated": true,
+          "type": "objectId",
+          "description": "Referencia ObjectId a hackathons._id. Debe coincidir con el evento del proyecto.",
+          "GUID": "1e72ff34-ce33-42b8-a40c-6486cf63afc9",
+          "required": true,
+          "relationshipType": "Foreign Key",
+          "error": {},
+          "foreignCollection": "576247fd-f80e-4757-b98b-cbac1cdc760b",
+          "foreignField": [
+            "576247fd-f80e-4757-b98b-cbac1cdc760b",
+            "86379f4b-ca15-4ebd-95e2-69fc146aafb3"
+          ],
+          "parentRelationship": "74004fcc-3bd9-4e2d-9397-18168aa94524"
+        },
+        {
+          "code": "",
+          "name": "faseSql",
+          "isActivated": true,
+          "type": "numeric",
+          "description": "ID SQL de fase.",
+          "mode": "integer32",
+          "GUID": "0f864c5e-d850-44d8-b022-7001e7459aaa",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "juradoParticipacionSql",
+          "isActivated": true,
+          "type": "numeric",
+          "description": "ID SQL de jurado participacion.",
+          "mode": "integer32",
+          "GUID": "a4f428d8-9b50-42b1-b01c-7ceda6915be7",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "fechaAsignacion",
+          "isActivated": true,
+          "type": "date",
+          "primaryKey": false,
+          "description": "Fecha de asignación en asignación, como instante UTC.",
+          "GUID": "277d9655-9cbd-4db6-b867-b8ab8f68ef83",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "rubricaAplicada",
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "code": "",
+              "name": "rubricaSql",
+              "isActivated": true,
+              "type": "numeric",
+              "description": "ID SQL de rubrica.",
+              "mode": "integer32",
+              "GUID": "635e4b3a-1f42-4eb4-9cd7-6f73369fa8ee",
+              "required": true
+            },
+            {
+              "code": "",
+              "name": "revision",
+              "isActivated": true,
+              "type": "numeric",
+              "description": "Revision del bloque rubricaAplicada.",
+              "mode": "integer32",
+              "GUID": "d92e8bca-81e3-44a7-8a2c-00058990d079",
+              "required": true
+            },
+            {
+              "code": "",
+              "name": "retoSql",
+              "isActivated": true,
+              "type": "numeric",
+              "description": "ID SQL de reto.",
+              "mode": "integer32",
+              "GUID": "1353f40a-8404-4e18-818a-15c14a4b8309",
+              "required": false
+            },
+            {
+              "code": "",
+              "name": "nombre",
+              "isActivated": true,
+              "type": "string",
+              "description": "Nombre mostrado en su contexto.",
+              "GUID": "07b0fd8f-84c6-4218-bd49-83f7c7b3bc01",
+              "required": true
+            },
+            {
+              "code": "",
+              "name": "criterios",
+              "isActivated": true,
+              "type": "array",
+              "properties": [
+                {
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "document",
+                  "properties": [
+                    {
+                      "code": "",
+                      "name": "criterioSql",
+                      "isActivated": true,
+                      "type": "numeric",
+                      "description": "ID SQL de criterio. Se resuelve en la instantánea.",
+                      "mode": "integer32",
+                      "GUID": "5135396d-9d02-4299-bd94-8308dd02efc4",
+                      "required": true
+                    },
+                    {
+                      "code": "",
+                      "name": "nombre",
+                      "isActivated": true,
+                      "type": "string",
+                      "description": "Nombre mostrado en su contexto.",
+                      "GUID": "38a5bf64-a1c8-41de-93ea-807b492e8d0f",
+                      "required": true
+                    },
+                    {
+                      "code": "",
+                      "name": "descripcion",
+                      "isActivated": true,
+                      "type": "string",
+                      "description": "Descripción de negocio del elemento.",
+                      "GUID": "ef415b94-8305-445f-b8bf-19d0cfb7594c",
+                      "required": false
+                    },
+                    {
+                      "code": "",
+                      "name": "orden",
+                      "isActivated": true,
+                      "type": "numeric",
+                      "description": "Posición del elemento dentro del padre.",
+                      "mode": "integer32",
+                      "GUID": "ae568d52-70aa-4783-8b07-12d623b6f6c9",
+                      "required": true
+                    },
+                    {
+                      "code": "",
+                      "name": "ponderacion",
+                      "isActivated": true,
+                      "type": "numeric",
+                      "description": "Peso porcentual del criterio.",
+                      "mode": "decimal128",
+                      "GUID": "68c5bbdb-160c-4ef6-bafc-18ef08960160",
+                      "required": true
+                    },
+                    {
+                      "code": "",
+                      "name": "puntajeMinimo",
+                      "isActivated": true,
+                      "type": "numeric",
+                      "description": "Puntaje mínimo admisible.",
+                      "mode": "decimal128",
+                      "GUID": "a3fa8fc6-e77c-4e13-885c-d6c95d9d3cb5",
+                      "required": true
+                    },
+                    {
+                      "code": "",
+                      "name": "puntajeMaximo",
+                      "isActivated": true,
+                      "type": "numeric",
+                      "description": "Puntaje máximo admisible.",
+                      "mode": "decimal128",
+                      "GUID": "421ebd2e-240f-40ca-ba64-61758538ab78",
+                      "required": true
+                    }
+                  ],
+                  "additionalProperties": true,
+                  "GUID": "84a596d7-5a51-4d01-b8c4-24e0cf877b0b",
+                  "arrayItem": true
+                }
+              ],
+              "additionalItems": true,
+              "description": "Criterios y rangos de la rúbrica.",
+              "GUID": "84444b2f-48e2-4efd-87f5-e56878c6ccbc",
+              "required": true
+            }
+          ],
+          "additionalProperties": true,
+          "description": "Instantánea de criterios y ponderaciones aplicados.",
+          "GUID": "4a5274cc-cc1d-4a91-ae1e-e21c026e9eff",
+          "required": true
+        },
+        {
+          "code": "",
+          "name": "evaluacion",
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "code": "",
+              "name": "evaluacionSql",
+              "isActivated": true,
+              "type": "numeric",
+              "description": "ID SQL de evaluacion.",
+              "mode": "integer32",
+              "GUID": "6b116763-12ca-4133-8096-89ced8625de7",
+              "required": true
+            },
+            {
+              "code": "",
+              "name": "estado",
+              "isActivated": true,
+              "type": "string",
+              "description": "Estado operativo del elemento.",
+              "GUID": "f439b0a3-10c8-4735-ab27-77d1346b26d4",
+              "required": true
+            },
+            {
+              "code": "",
+              "name": "fechaInicio",
+              "isActivated": true,
+              "type": "date",
+              "primaryKey": false,
+              "description": "Fecha de inicio en evaluacion, como instante UTC.",
+              "GUID": "95120c6d-5b06-42bf-ae19-3030aea71c08",
+              "required": false
+            },
+            {
+              "code": "",
+              "name": "fechaFinalizacion",
+              "isActivated": true,
+              "type": "date",
+              "primaryKey": false,
+              "description": "Fecha de cierre en evaluacion, como instante UTC.",
+              "GUID": "5c12592a-5c94-48fc-8323-35b8ff9a0858",
+              "required": false
+            },
+            {
+              "code": "",
+              "name": "comentarioGeneral",
+              "isActivated": true,
+              "type": "string",
+              "description": "Comentario general del jurado.",
+              "GUID": "b8a215ea-92df-4df8-b82f-ae60e5edafd5",
+              "required": false
+            },
+            {
+              "code": "",
+              "name": "calificaciones",
+              "isActivated": true,
+              "type": "array",
+              "properties": [
+                {
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "document",
+                  "properties": [
+                    {
+                      "code": "",
+                      "name": "calificacionSql",
+                      "isActivated": true,
+                      "type": "numeric",
+                      "description": "ID SQL de calificacion.",
+                      "mode": "integer32",
+                      "GUID": "64cb85fb-534b-4226-aa87-1e19a3008dcd",
+                      "required": true
+                    },
+                    {
+                      "code": "",
+                      "name": "criterioSql",
+                      "isActivated": true,
+                      "type": "numeric",
+                      "description": "ID SQL de criterio. Se resuelve en la instantánea.",
+                      "mode": "integer32",
+                      "GUID": "e6fa52d4-4f58-47fa-80d5-a6bf07ecb800",
+                      "required": true
+                    },
+                    {
+                      "code": "",
+                      "name": "puntaje",
+                      "isActivated": true,
+                      "type": "numeric",
+                      "description": "Puntaje otorgado al criterio.",
+                      "mode": "decimal128",
+                      "GUID": "d196c4b4-1d95-4150-b192-a58f6ec18a1b",
+                      "required": true
+                    },
+                    {
+                      "code": "",
+                      "name": "observacion",
+                      "isActivated": true,
+                      "type": "string",
+                      "description": "Observación sobre el puntaje otorgado.",
+                      "GUID": "d3a63e76-1abe-4eb9-98c9-c952c7338721",
+                      "required": false
+                    }
+                  ],
+                  "additionalProperties": true,
+                  "GUID": "3fa303b4-cb75-4583-8e26-7f5f5dafe1db",
+                  "arrayItem": true
+                }
+              ],
+              "additionalItems": true,
+              "description": "Calificaciones registradas por criterio.",
+              "GUID": "904d3a57-df90-4651-bfbc-b24786c14004",
+              "required": true
+            },
+            {
+              "code": "",
+              "name": "historial",
+              "isActivated": true,
+              "type": "array",
+              "properties": [
+                {
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "document",
+                  "properties": [
+                    {
+                      "code": "",
+                      "name": "historialSql",
+                      "isActivated": true,
+                      "type": "numeric",
+                      "description": "ID SQL de historial.",
+                      "mode": "integer32",
+                      "GUID": "4ffda1b9-a3b1-45ed-9fca-0ff800df6ac7",
+                      "required": true
+                    },
+                    {
+                      "code": "",
+                      "name": "criterioSql",
+                      "isActivated": true,
+                      "type": "numeric",
+                      "description": "ID SQL de criterio. Se resuelve en la instantánea.",
+                      "mode": "integer32",
+                      "GUID": "1c526885-cc4d-4ecf-8b5c-07944a2c8b95",
+                      "required": false
+                    },
+                    {
+                      "code": "",
+                      "name": "responsableParticipacionSql",
+                      "isActivated": true,
+                      "type": "numeric",
+                      "description": "ID SQL de responsable participacion.",
+                      "mode": "integer32",
+                      "GUID": "54d0b307-569f-4fff-8e31-fce5e9f91059",
+                      "required": true
+                    },
+                    {
+                      "code": "",
+                      "name": "tipoCambio",
+                      "isActivated": true,
+                      "type": "string",
+                      "description": "Categoría del cambio de historial.",
+                      "GUID": "fb86d140-525b-4956-925a-88de1fbab6d6",
+                      "required": true
+                    },
+                    {
+                      "code": "",
+                      "name": "campoModificado",
+                      "isActivated": true,
+                      "type": "string",
+                      "description": "Campo afectado por el cambio.",
+                      "GUID": "a8d964e0-2222-4729-b64e-8a6f21117eee",
+                      "required": true
+                    },
+                    {
+                      "code": "",
+                      "name": "valorAnterior",
+                      "isActivated": true,
+                      "type": "string",
+                      "description": "Valor previo preservado como texto.",
+                      "GUID": "c4d697e5-948b-4891-ad3d-23f869f3a9eb",
+                      "required": false
+                    },
+                    {
+                      "code": "",
+                      "name": "valorNuevo",
+                      "isActivated": true,
+                      "type": "string",
+                      "description": "Valor posterior preservado como texto.",
+                      "GUID": "17cf5360-517e-4e83-b65f-cdbb1bc289b0",
+                      "required": false
+                    },
+                    {
+                      "code": "",
+                      "name": "fechaCambio",
+                      "isActivated": true,
+                      "type": "date",
+                      "primaryKey": false,
+                      "description": "Fecha cambio de historial, como instante UTC.",
+                      "GUID": "26e8cad8-1728-4597-b141-85fc37549cab",
+                      "required": true
+                    },
+                    {
+                      "code": "",
+                      "name": "motivoCambio",
+                      "isActivated": true,
+                      "type": "string",
+                      "description": "Justificación del cambio, cuando consta.",
+                      "GUID": "9ff06608-eadd-4142-8538-5f10bf4ac518",
+                      "required": false
+                    }
+                  ],
+                  "additionalProperties": true,
+                  "GUID": "8f7b4561-0978-49ef-ad50-a724fed02448",
+                  "arrayItem": true
+                }
+              ],
+              "additionalItems": true,
+              "description": "Cambios de calificación o estado.",
+              "GUID": "1ec98bae-298d-4fc1-9933-4707be9ff443",
+              "required": true
+            }
+          ],
+          "additionalProperties": true,
+          "description": "Evaluación opcional de la asignación.",
+          "GUID": "de459feb-878d-4f84-bce2-cecf4459d6ba",
+          "required": false
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "GUID": "f4519771-1fb5-4c35-b8b9-bdfbf04067c1",
+        "properties": []
+      },
+      "isActivated": true,
+      "additionalProperties": true,
+      "validationLevel": "Off",
+      "validationAction": "Warn",
+      "storageEngineName": "WiredTiger",
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "8d4c9772-3609-4ce7-bb8e-22cc80070847",
+      "code": "evaluaciones",
+      "$schema": "http://json-schema.org/draft-04/schema#",
+      "bucketId": "117d7e3c-fd9b-4175-94b9-731b0d1aa132"
+    }
+  ],
+  "buckets": [
+    {
+      "name": "hackahub_tb2",
+      "type": "bucket",
+      "collectionIds": [
+        "576247fd-f80e-4757-b98b-cbac1cdc760b",
+        "380abb20-5575-4266-98c5-9cacd5cffe37",
+        "8d4c9772-3609-4ce7-bb8e-22cc80070847"
+      ],
+      "backgroundColor": {
+        "r": 129,
+        "g": 212,
+        "b": 250,
+        "a": 1
+      },
+      "show": true,
+      "isActivated": true,
+      "GUID": "117d7e3c-fd9b-4175-94b9-731b0d1aa132",
+      "code": "hackahub_tb2"
+    }
+  ],
+  "views": [],
+  "relationships": [
+    {
+      "name": "hackathons._id → proyectos.hackathonId",
+      "relationshipType": "Foreign Key",
+      "parentField": [
+        [
+          "576247fd-f80e-4757-b98b-cbac1cdc760b",
+          "86379f4b-ca15-4ebd-95e2-69fc146aafb3"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childField": [
+        [
+          "380abb20-5575-4266-98c5-9cacd5cffe37",
+          "04391b6a-9b09-494c-98b6-2b701f703068"
+        ]
+      ],
+      "isActivated": true,
+      "childCardinality": "0..n",
+      "GUID": "f45f0432-28d2-4caa-b73d-e0e567f4fe98",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "parentCollection": "576247fd-f80e-4757-b98b-cbac1cdc760b",
+      "childCollection": "380abb20-5575-4266-98c5-9cacd5cffe37",
+      "hackoladeStyles": {
+        "GUID": "778b9d6b-567a-4660-81ad-d668ad339ecb",
+        "autoPositioning": false,
+        "type": "Orthogonal",
+        "thickness": 3,
+        "color": "#245a8d",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 1534,
+            "y": 2426
+          },
+          {
+            "x": 1470,
+            "y": 2426
+          },
+          {
+            "x": 1470,
+            "y": 2055
+          },
+          {
+            "x": 1364,
+            "y": 2055
+          }
+        ],
+        "sides": [
+          "left",
+          "right"
+        ]
+      }
+    },
+    {
+      "name": "proyectos._id → evaluaciones.proyectoId",
+      "relationshipType": "Foreign Key",
+      "parentField": [
+        [
+          "380abb20-5575-4266-98c5-9cacd5cffe37",
+          "648be23a-f2ca-4226-bd2a-dde6765eabf5"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childField": [
+        [
+          "8d4c9772-3609-4ce7-bb8e-22cc80070847",
+          "b38cbb9a-3365-4c9d-9147-028db4629402"
+        ]
+      ],
+      "isActivated": true,
+      "childCardinality": "0..n",
+      "GUID": "3b26bb46-eaa1-41b3-a15c-e985643b8acd",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "parentCollection": "380abb20-5575-4266-98c5-9cacd5cffe37",
+      "childCollection": "8d4c9772-3609-4ce7-bb8e-22cc80070847",
+      "hackoladeStyles": {
+        "GUID": "a1baffd7-bf2a-4ff8-b830-0f3b00b47874",
+        "autoPositioning": false,
+        "type": "Orthogonal",
+        "thickness": 3,
+        "color": "#245a8d",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 2190,
+            "y": 2109
+          },
+          {
+            "x": 2104,
+            "y": 2109
+          },
+          {
+            "x": 2104,
+            "y": 2373
+          },
+          {
+            "x": 2019,
+            "y": 2373
+          }
+        ],
+        "sides": [
+          "left",
+          "right"
+        ]
+      }
+    },
+    {
+      "name": "hackathons._id → evaluaciones.hackathonId",
+      "relationshipType": "Foreign Key",
+      "parentField": [
+        [
+          "576247fd-f80e-4757-b98b-cbac1cdc760b",
+          "86379f4b-ca15-4ebd-95e2-69fc146aafb3"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childField": [
+        [
+          "8d4c9772-3609-4ce7-bb8e-22cc80070847",
+          "1e72ff34-ce33-42b8-a40c-6486cf63afc9"
+        ]
+      ],
+      "isActivated": true,
+      "childCardinality": "0..n",
+      "GUID": "74004fcc-3bd9-4e2d-9397-18168aa94524",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "parentCollection": "576247fd-f80e-4757-b98b-cbac1cdc760b",
+      "childCollection": "8d4c9772-3609-4ce7-bb8e-22cc80070847",
+      "hackoladeStyles": {
+        "GUID": "8554e3ba-1c82-4e9d-9494-e8fe0b80af9d",
+        "autoPositioning": false,
+        "type": "Orthogonal",
+        "thickness": 3,
+        "color": "#245a8d",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 2190,
+            "y": 2127
+          },
+          {
+            "x": 2150,
+            "y": 2127
+          },
+          {
+            "x": 2150,
+            "y": 1990
+          },
+          {
+            "x": 1405,
+            "y": 1990
+          },
+          {
+            "x": 1405,
+            "y": 2055
+          },
+          {
+            "x": 1364,
+            "y": 2055
+          }
+        ],
+        "sides": [
+          "left",
+          "right"
+        ]
+      }
+    }
+  ],
+  "users": [],
+  "diagramViews": [],
+  "idToNameHashTable": {
+    "117d7e3c-fd9b-4175-94b9-731b0d1aa132": "hackahub_tb2",
+    "86379f4b-ca15-4ebd-95e2-69fc146aafb3": "_id",
+    "b9bf8323-0f5e-43e6-b98d-3cbee935d1ab": "hackathonSql",
+    "f34ff94a-4d62-4ba0-a312-a386758d2a1f": "versionEsquema",
+    "88965e1b-1be0-47fe-89b7-006e2df431f9": "nombre",
+    "c8a2dcce-b6a0-463a-90d1-8c7a6c33c85b": "descripcion",
+    "9e436b47-c37f-4c08-a610-9e92902f117d": "estado",
+    "25853668-a1ba-4001-afb5-bb1a77eb3827": "fechaInicio",
+    "05ccfc3b-4a6d-441e-9f46-ee2e0a5e0340": "fechaFin",
+    "ef750d05-66b7-4beb-a57a-d3777b944152": "fechaRegistro",
+    "8e1e628e-feb2-46ca-b7c9-ca8c0f7d405d": "inscripcion",
+    "ad700787-eb7c-4f79-a01d-ed03b0ba11cc": "inicio",
+    "b0a7fb40-afec-4639-a91e-c7f09012d2c9": "fin",
+    "49151b0f-94aa-4c39-9d30-ab89b838a4a4": "configEquipo",
+    "833fb30c-b912-4f84-9d3a-ad67ba7050fc": "minimo",
+    "f8ae4069-2001-4225-9e64-c94f3d9b1693": "maximo",
+    "2f42206b-4318-4536-9d62-576916fef031": "retos",
+    "26a96846-0ede-432b-aa98-dd01ff33d85b": "retoSql",
+    "14c96e3a-e062-45fc-b610-f300f2f10c7d": "nombre",
+    "d0248d64-4c05-4740-a1fe-6a36f506a8ec": "descripcion",
+    "10768690-6dc0-4782-a7c1-da134eebd9a1": "estado",
+    "4ab73d6a-ee7a-4e1c-b2c1-ba796656e832": "fases",
+    "67256689-008b-459c-9250-7110a7dfab11": "faseSql",
+    "c1bf0298-9083-4aaa-b4bc-e98467def619": "nombre",
+    "00de23f9-608b-4020-934e-379f404289d0": "descripcion",
+    "8bb96926-810b-46b9-a99d-e5745af7ee97": "orden",
+    "01516bf8-3359-4475-aa43-e4cafb0e5145": "fechaInicio",
+    "ae42bd59-0e6d-4644-a6f7-b955a7ac7de1": "fechaFin",
+    "6cc34ba8-15b1-4f79-9ebb-4f246c534d36": "estado",
+    "cde40312-5e64-45f9-b29f-f2ef90c02787": "requisitos",
+    "0ce2ce77-5063-493c-8266-ec49203b9bf9": "requisitoSql",
+    "017bc78d-95cd-4345-868a-70b96cc11b4a": "titulo",
+    "16e56d98-9289-4f18-8c3e-0748c6d04130": "descripcion",
+    "ab418ba6-6dc8-4f26-b0bf-d87100ff7e47": "fechaLimite",
+    "85522931-9b63-491d-a543-b86b1bb0595a": "obligatorio",
+    "26f0d549-d8b5-4374-8509-4b5d3b42d697": "permiteActualizacion",
+    "84fb507c-4c70-410f-ac51-eca108c64615": "estado",
+    "aa782e95-1f28-4203-acd3-41398845ebcc": "rubricas",
+    "9913ee85-c66c-4ae5-8fba-14003e4f0d19": "rubricaSql",
+    "420d18dd-e66d-4d9f-9999-531b7e996cd5": "revision",
+    "2238cde3-8e7f-44c6-8b69-c0298bc31461": "retoSql",
+    "a23b8c42-8d4f-40a7-bc93-ec3eb538d055": "nombre",
+    "e64c7fec-66db-4f09-8ddd-539efd46aaff": "descripcion",
+    "24eed440-1209-4d5c-a83d-66a2928e5ba0": "fechaCreacion",
+    "8a173d2e-8c41-4362-81b6-ab694b4ad891": "estado",
+    "da1fcb36-7047-422a-8310-69c16f07c96c": "criterios",
+    "8935b7e6-e684-4fcd-9ac1-ff9328fdda76": "criterioSql",
+    "87bc3a51-e48d-4bc7-a86b-17f5f8169694": "nombre",
+    "5e565089-3227-4aca-a07b-ca27f05a01ea": "descripcion",
+    "35ef5ff3-049e-4926-933a-37abd4ebdfe5": "ponderacion",
+    "15719947-b295-4324-809f-fd374763acfd": "puntajeMinimo",
+    "2146e3ef-38a6-4120-85a8-d67ed8b43a88": "puntajeMaximo",
+    "649dc372-39fb-40ff-9fd2-794266e4b3fc": "orden",
+    "c85b71ab-8e4c-4901-8ddc-65383630f329": "participaciones",
+    "1a375328-bc35-4954-b754-dc7f877aeb4d": "participacionSql",
+    "b6d31fdc-9618-4947-917d-2ab5829f270f": "personaSql",
+    "e397d7a1-eb0c-42a6-8688-71dcbddc2ce9": "nombres",
+    "2531a65c-d541-4455-88ee-9a195285c000": "apellidos",
+    "b774cd92-7217-4718-a876-28e56e70ee62": "tipoRol",
+    "29a20df3-d2c3-4150-9c48-f2734d01f13f": "estado",
+    "004d6002-92a8-4553-b851-12e8e3da5ea8": "fechaRegistro",
+    "576247fd-f80e-4757-b98b-cbac1cdc760b": "hackathons",
+    "648be23a-f2ca-4226-bd2a-dde6765eabf5": "_id",
+    "b5e4ec7b-65fe-4dd8-bb22-9e762130ec62": "proyectoSql",
+    "d0b76dea-bf9c-434e-a8db-de80cc2c5ff8": "versionEsquema",
+    "04391b6a-9b09-494c-98b6-2b701f703068": "hackathonId",
+    "ed9ecf0d-872a-4094-bf32-0cd26174f6f4": "retoSql",
+    "d6405d05-e792-42d9-9607-a210e9e1b792": "nombre",
+    "7d9bfcc2-0d9d-42fa-af9f-49d59ee4127f": "descripcion",
+    "b7536147-dcac-4837-962e-a1fa9655799e": "fechaRegistro",
+    "36c78145-9b6b-44ce-ac29-0a194a2c4821": "estado",
+    "924ea59c-57d5-4cad-a324-70a72c378cb5": "equipo",
+    "1ca4103e-2e19-4d2c-b6c3-8fcea1d812d8": "equipoSql",
+    "9554b4c7-f83c-4ca3-834b-cef5ecd2b555": "nombre",
+    "b86413e1-445a-4205-9a81-32658b29cee4": "fechaCreacion",
+    "1afed43e-546b-4a66-bbe5-78a2b01aed65": "estado",
+    "0d07aadc-6567-415f-b5a6-0ffe9045b04d": "integrantes",
+    "6bb31ea0-a9b6-49a1-9450-7937e4e8f40d": "miembroSql",
+    "cdaed09f-658f-4271-b8eb-f1c436bebf9a": "participacionSql",
+    "deee0807-1df3-4f8b-926b-a5b17167013b": "rolEquipo",
+    "a77f9c87-8089-4345-936a-317ed22b7170": "fechaIngreso",
+    "da94c37b-d5f8-4698-8e4a-69e9a52e575f": "fechaSalida",
+    "9f3e5220-0458-4be3-ae8b-035ec330ffcc": "entregas",
+    "7079a57c-8644-41be-8026-890eab1efa0b": "faseSql",
+    "b1136db4-5960-4838-9d9c-8851c09ebc08": "requisitoSql",
+    "eedf1bbd-dd51-4714-816f-424227f2ac74": "versiones",
+    "1e5244c5-876f-4508-ab84-e51d6e75b9ee": "entregaSql",
+    "1464cffe-70f1-4444-a7a4-eebe5667da9f": "numeroVersion",
+    "294e106d-5a45-4d0e-9375-c13f470e4d53": "fechaHoraEntrega",
+    "9a463d44-3020-4d55-96ad-6b3f2f055c35": "estado",
+    "4302ef43-3310-49f3-889e-f8ff6599c9e3": "excepcion",
+    "e78ac71a-6e98-420b-a55c-20504d889573": "motivo",
+    "c1e2ff20-675b-4bc7-a747-069fe1791b4e": "autorizadoPorParticipacionSql",
+    "7ef56484-2107-49b7-9076-f6b659f90fe2": "fechaAutorizacion",
+    "f5f2caf1-94a7-40ef-b952-0aed3d5c20c6": "recursos",
+    "3a06eb8d-8649-4265-9632-51a6762fbece": "recursoSql",
+    "815c479e-b01b-4d27-8627-e081b0fd4045": "nombre",
+    "ca3aad9a-51a1-42aa-8173-52f14b3c0d0c": "tipoRecurso",
+    "9f2ccb85-8eb3-468b-9beb-2b0f217a8960": "ubicacion",
+    "ed4ec4ed-834e-4b94-92c9-d6c45821cc68": "descripcion",
+    "d7be0169-2eb1-434e-a525-13ec0cfe053c": "fechaRegistro",
+    "207c7327-8c41-41a6-82f2-bc48638ba870": "resultados",
+    "95c6952d-1b78-4d43-9a66-0c32c30a323d": "resultadoSql",
+    "871c931a-e0f5-4078-84ba-3d7fa45ff924": "faseSql",
+    "bfbeb0ee-2a2a-4e24-a211-75c04145725f": "puntajeConsolidado",
+    "8fc019a5-7c81-41d6-b58e-db3c604a4107": "fechaConsolidacion",
+    "a1f80518-39a4-44af-82b5-396b6c144ec0": "fechaPublicacion",
+    "4ae70b32-679e-48ab-b521-e2c8e7a5b5cb": "estado",
+    "380abb20-5575-4266-98c5-9cacd5cffe37": "proyectos",
+    "a347e997-78bc-4758-b7c1-94df6c728329": "_id",
+    "d0f8f8ad-682e-4900-812c-2db8cb415d96": "asignacionSql",
+    "7f11862a-2b27-4713-99e1-d05bd96785ec": "versionEsquema",
+    "b38cbb9a-3365-4c9d-9147-028db4629402": "proyectoId",
+    "1e72ff34-ce33-42b8-a40c-6486cf63afc9": "hackathonId",
+    "0f864c5e-d850-44d8-b022-7001e7459aaa": "faseSql",
+    "a4f428d8-9b50-42b1-b01c-7ceda6915be7": "juradoParticipacionSql",
+    "277d9655-9cbd-4db6-b867-b8ab8f68ef83": "fechaAsignacion",
+    "4a5274cc-cc1d-4a91-ae1e-e21c026e9eff": "rubricaAplicada",
+    "635e4b3a-1f42-4eb4-9cd7-6f73369fa8ee": "rubricaSql",
+    "d92e8bca-81e3-44a7-8a2c-00058990d079": "revision",
+    "1353f40a-8404-4e18-818a-15c14a4b8309": "retoSql",
+    "07b0fd8f-84c6-4218-bd49-83f7c7b3bc01": "nombre",
+    "84444b2f-48e2-4efd-87f5-e56878c6ccbc": "criterios",
+    "5135396d-9d02-4299-bd94-8308dd02efc4": "criterioSql",
+    "38a5bf64-a1c8-41de-93ea-807b492e8d0f": "nombre",
+    "ef415b94-8305-445f-b8bf-19d0cfb7594c": "descripcion",
+    "ae568d52-70aa-4783-8b07-12d623b6f6c9": "orden",
+    "68c5bbdb-160c-4ef6-bafc-18ef08960160": "ponderacion",
+    "a3fa8fc6-e77c-4e13-885c-d6c95d9d3cb5": "puntajeMinimo",
+    "421ebd2e-240f-40ca-ba64-61758538ab78": "puntajeMaximo",
+    "de459feb-878d-4f84-bce2-cecf4459d6ba": "evaluacion",
+    "6b116763-12ca-4133-8096-89ced8625de7": "evaluacionSql",
+    "f439b0a3-10c8-4735-ab27-77d1346b26d4": "estado",
+    "95120c6d-5b06-42bf-ae19-3030aea71c08": "fechaInicio",
+    "5c12592a-5c94-48fc-8323-35b8ff9a0858": "fechaFinalizacion",
+    "b8a215ea-92df-4df8-b82f-ae60e5edafd5": "comentarioGeneral",
+    "904d3a57-df90-4651-bfbc-b24786c14004": "calificaciones",
+    "64cb85fb-534b-4226-aa87-1e19a3008dcd": "calificacionSql",
+    "e6fa52d4-4f58-47fa-80d5-a6bf07ecb800": "criterioSql",
+    "d196c4b4-1d95-4150-b192-a58f6ec18a1b": "puntaje",
+    "d3a63e76-1abe-4eb9-98c9-c952c7338721": "observacion",
+    "1ec98bae-298d-4fc1-9933-4707be9ff443": "historial",
+    "4ffda1b9-a3b1-45ed-9fca-0ff800df6ac7": "historialSql",
+    "1c526885-cc4d-4ecf-8b5c-07944a2c8b95": "criterioSql",
+    "54d0b307-569f-4fff-8e31-fce5e9f91059": "responsableParticipacionSql",
+    "fb86d140-525b-4956-925a-88de1fbab6d6": "tipoCambio",
+    "a8d964e0-2222-4729-b64e-8a6f21117eee": "campoModificado",
+    "c4d697e5-948b-4891-ad3d-23f869f3a9eb": "valorAnterior",
+    "17cf5360-517e-4e83-b65f-cdbb1bc289b0": "valorNuevo",
+    "26e8cad8-1728-4597-b141-85fc37549cab": "fechaCambio",
+    "9ff06608-eadd-4142-8538-5f10bf4ac518": "motivoCambio",
+    "8d4c9772-3609-4ce7-bb8e-22cc80070847": "evaluaciones",
+    "f45f0432-28d2-4caa-b73d-e0e567f4fe98": "hackathons._id → proyectos.hackathonId",
+    "3b26bb46-eaa1-41b3-a15c-e985643b8acd": "proyectos._id → evaluaciones.proyectoId",
+    "74004fcc-3bd9-4e2d-9397-18168aa94524": "hackathons._id → evaluaciones.hackathonId"
+  },
+  "definitions": {
+    "type": "definitions",
+    "properties": [],
+    "GUID": "4b08ef77-ed3c-4b68-9276-ab933d9648e3"
+  },
+  "polyglotDefinitions": {
+    "type": "polyglotDefinitions",
+    "properties": [],
+    "GUID": "fba75c32-5b32-4719-9d6f-6aa321eb58db"
+  },
+  "externalDefinitions": {
+    "type": "externalDefinitions",
+    "properties": [],
+    "GUID": "68d54952-89a4-4f2c-b3b9-36d912fa02cf"
+  },
+  "sources": [],
+  "decorativeSymbols": [],
+  "businessGlossaries": [],
+  "businessGlossaryTerms": [],
+  "dbVersion": "v8.x",
+  "dbVendor": "MongoDB",
+  "appTarget": "MONGODB",
+  "creationTS": "2026-11-29T18:29:38.738Z",
+  "GUID": "540ae79a-7b33-40e1-b96a-0f23eee9d7aa",
+  "hackoladeMeta": {
+    "validationErrors": {}
+  },
+  "isLineageEnabled": false,
+  "lastModifTS": "2026-11-30T00:28:23.843Z",
+  "persistenceSchemaVersion": "9",
+  "isCreatedByPlugin": true,
+  "pluginInformation": {
+    "pluginEngineVersion": "1.0.0"
+  },
+  "applicationInformation": {
+    "version": "9.0.2"
+  },
+  "version": "1.1",
+  "settings": {
+    "centralPane": {
+      "dbLevel": {
+        "erd": [
+          {
+            "GUID": "576247fd-f80e-4757-b98b-cbac1cdc760b",
+            "x": 934,
+            "y": 2022,
+            "width": 430,
+            "height": 1250,
+            "color": {}
+          },
+          {
+            "GUID": "380abb20-5575-4266-98c5-9cacd5cffe37",
+            "x": 1534,
+            "y": 2340,
+            "width": 485,
+            "height": 960,
+            "color": {}
+          },
+          {
+            "GUID": "8d4c9772-3609-4ce7-bb8e-22cc80070847",
+            "x": 2190,
+            "y": 2022,
+            "width": 460,
+            "height": 860,
+            "color": {}
+          }
+        ],
+        "erdDefinitions": {
+          "erd": [],
+          "rootPath": [],
+          "entities": [],
+          "decorativeSymbols": []
+        },
+        "buckets": [
+          {
+            "x": 870,
+            "y": 1958,
+            "GUID": "117d7e3c-fd9b-4175-94b9-731b0d1aa132"
+          }
+        ],
+        "collapsedNodes": [],
+        "activeRelationship": "",
+        "activeRelationshipFields": {
+          "childField": [],
+          "parentField": []
+        },
+        "selectedCollections": [],
+        "displayColorPicker": false,
+        "graphView": {
+          "erd": [],
+          "buckets": [],
+          "decorativeSymbols": [],
+          "forceLayout": true,
+          "defaultLinkLength": 300
+        },
+        "diagramViews": [],
+        "decorativeSymbols": [],
+        "nestedCollectionsLayout": "horizontal",
+        "options": [],
+        "relationshipUpdateDisabled": false
+      },
+      "collectionLevel": {},
+      "changed": false
+    },
+    "dtDiagram": {
+      "collapsedNodes": [],
+      "shouldDistributeCollections": false
+    }
+  }
+}

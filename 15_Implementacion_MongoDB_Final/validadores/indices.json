@@ -1,0 +1,103 @@
+{
+  "hackathons": [
+    [
+      "uq_hackathon_sql",
+      {
+        "hackathonSql": 1
+      },
+      {
+        "unique": true
+      },
+      "Reconciliación y búsqueda de evento por clave SQL"
+    ],
+    [
+      "ix_estado_inicio",
+      {
+        "estado": 1,
+        "inscripcion.inicio": 1
+      },
+      {},
+      "Listado de eventos por estado y apertura de inscripción"
+    ]
+  ],
+  "proyectos": [
+    [
+      "uq_proyecto_sql",
+      {
+        "proyectoSql": 1
+      },
+      {
+        "unique": true
+      },
+      "Expediente por clave SQL"
+    ],
+    [
+      "uq_equipo_sql",
+      {
+        "equipo.equipoSql": 1
+      },
+      {
+        "unique": true
+      },
+      "Un expediente por equipo"
+    ],
+    [
+      "ix_evento_estado",
+      {
+        "hackathonId": 1,
+        "estado": 1
+      },
+      {},
+      "Proyectos de un evento filtrados por estado"
+    ]
+  ],
+  "evaluaciones": [
+    [
+      "uq_asignacion_sql",
+      {
+        "asignacionSql": 1
+      },
+      {
+        "unique": true
+      },
+      "Asignación por clave SQL"
+    ],
+    [
+      "uq_proyecto_fase_jurado",
+      {
+        "proyectoId": 1,
+        "faseSql": 1,
+        "juradoParticipacionSql": 1
+      },
+      {
+        "unique": true
+      },
+      "Asignación única y búsqueda por proyecto y fase"
+    ],
+    [
+      "uq_evaluacion_sql",
+      {
+        "evaluacion.evaluacionSql": 1
+      },
+      {
+        "unique": true,
+        "partialFilterExpression": {
+          "evaluacion.evaluacionSql": {
+            "$type": "int"
+          }
+        }
+      },
+      "Identificador SQL único cuando existe evaluación"
+    ],
+    [
+      "ix_evento_jurado_estado",
+      {
+        "hackathonId": 1,
+        "juradoParticipacionSql": 1,
+        "evaluacion.estado": 1
+      },
+      {},
+      "Bandeja de jurado por evento y estado"
+    ]
+  ]
+}

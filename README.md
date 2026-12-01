@@ -1,24 +1,32 @@
 # HackaHub TB2 · InnovaCore
 
-HackaHub es un proyecto académico para gestionar hackatones, fases, entregas y evaluaciones con jurados. Corresponde al curso **1ASI0400 — Diseño de Base de Datos** de la UPC.
-
-El diseño relacional usa SQL Server. El modelo documental inicial se mantiene en Hackolade y el entorno local usa MongoDB 8.0.34 con Docker Compose.
+Proyecto académico del curso **1ASI0400 — Diseño de Base de Datos**, UPC. HackaHub modela hackatones, entregas y evaluaciones con jurados.
 
 | Ubicación | Contenido |
 | --- | --- |
-| `03_SQL_Candidato/` | DDL acumulado y sus revisiones. El script vigente es `HackaHub_TB2_Candidato_Correcciones1a4.sql`. |
-| `04_Migraciones/` | Incrementales C1–C4 para una base existente. |
-| `05_Verificacion/` | Comprobaciones de C1–C4 e inventario del catálogo. |
-| `06_Modelos_ERD/` | Modelos lógico y físico editables y sus vistas PNG. |
-| `07_Modelo_Documental/` | Modelo documental inicial de Hackolade. |
-| `08_Carga_Datos_SQL/` | Carga relacional v2, verificador, plan y resumen de ejecución. |
-| `docker/` | Compose, plantilla de variables y guía de MongoDB local. |
-| `CONTROL_VERSIONES_TB2.md` | Historial técnico de las correcciones y los modelos. Sus referencias a respaldos y evidencias locales se conservan para la revisión académica. |
+| `03_SQL_Candidato/`, `04_Migraciones/`, `05_Verificacion/` | DDL SQL Server acumulado, correcciones e inventario |
+| `06_Modelos_ERD/` | Modelos relacionales editables y vistas |
+| `07_Modelo_Documental/` | Arquitectura aprobada, mapa relacional-documental, plan de consultas y guía de modelado |
+| `08_Carga_Datos_SQL/` | Lote relacional validado y verificador |
+| `12_Cierre_Modelo_Documental/` | Modelo Hackolade editable y diagrama final |
+| `13_Implementacion_MongoDB/` | Scripts de prueba, validadores, índices, lote BSON y pruebas 4B |
+| `15_Implementacion_MongoDB_Final/` | Scripts e insumos 4C, observador y guía de reproducción |
+| `docker/` | Compose, plantilla de variables vacía e instrucciones locales |
 
-## Carga relacional validada
+## Estado técnico
 
-La etapa 2B verificó **187 registros ficticios en 18 tablas** en una base de prueba aislada. El DML v2 se conserva deshabilitado por defecto. El plan documenta el diseño previo a la ejecución y el resumen registra los resultados aprobados. [Resumen de validación](08_Carga_Datos_SQL/Resumen_Validacion_Carga_SQL.md) · [Plan de carga](08_Carga_Datos_SQL/Plan_Carga_Datos_TB2.md)
+SQL Server fue validado con 187 registros ficticios en 18 tablas. MongoDB 8.0.34 se validó con 22 documentos en tres colecciones, tres validadores estrictos y 12 índices. En 4B se completaron 16 pruebas. En 4C la base definitiva coincidió con la de prueba por contenido BSON y configuración. Las 25 consultas académicas de SQL Server y MongoDB siguen pendientes.
 
-## Commits
+## Reproducción
 
-Usa mensajes breves en español con el formato `tipo(alcance): descripción`. Usa `docs` para documentación, `fix` para correcciones, `feat` para cambios funcionales y `chore` para configuración. Agrupa cada cambio con sus verificaciones y revisa `git diff --cached` antes de confirmar.
+1. Para SQL Server, revisar el [resumen de validación](08_Carga_Datos_SQL/Resumen_Validacion_Carga_SQL.md) y seguir el [plan de carga](08_Carga_Datos_SQL/Plan_Carga_Datos_TB2.md) en una base de prueba autorizada.
+2. Para MongoDB, preparar Docker siguiendo [la guía del entorno](docker/README_DOCKER.md). Las credenciales se configuran en un archivo local ignorado.
+3. Preparar `hackahub_tb2_prueba` con la [guía 4B](13_Implementacion_MongoDB/documentacion/Guia_Ejecucion_4B.md). Las pruebas de validación se ejecutan en esa base.
+4. Para 4C, usar las copias ya incluidas en el repositorio. Omitir el paso de regeneración histórica con `preparar_copias.py` de la [guía 4C](15_Implementacion_MongoDB_Final/Guia_Reproduccion_MongoDB.md). Crear el directorio local `15_Implementacion_MongoDB_Final/evidencias` y verificar las copias del contenedor contra `Get-FileHash` de los archivos locales. Ejecutar la secuencia bajo autorización explícita y solo con la base definitiva ausente. La verificación necesita la base de prueba en la misma instancia. El lote MongoDB se materializa sin conexión a SQL Server.
+
+Las herramientas históricas de preparación y auditoría estática, incluidas `verificaciones/estatica.cjs` y `preparar_fuente.py`, quedan fuera de la distribución del repositorio. La reproducción utiliza los scripts y lotes BSON ya preparados y verificados.
+
+## Versionado
+
+Usar mensajes breves con el formato `tipo(alcance): descripción`. Revisar el diff en staging antes de confirmar y excluir credenciales, archivos locales y auditorías intermedias.
+
