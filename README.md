@@ -11,11 +11,20 @@ Proyecto académico del curso **1ASI0400 — Diseño de Base de Datos**, UPC. Ha
 | `12_Cierre_Modelo_Documental/` | Modelo Hackolade editable y diagrama final |
 | `13_Implementacion_MongoDB/` | Scripts de prueba, validadores, índices, lote BSON y pruebas 4B |
 | `15_Implementacion_MongoDB_Final/` | Scripts e insumos 4C, observador y guía de reproducción |
+| `20_Consultas_SQL_Academicas/` | Consultas académicas de SQL Server, objetos y pruebas |
 | `docker/` | Compose, plantilla de variables vacía e instrucciones locales |
 
 ## Estado técnico
 
-SQL Server fue validado con 187 registros ficticios en 18 tablas. MongoDB 8.0.34 se validó con 22 documentos en tres colecciones, tres validadores estrictos y 12 índices. En 4B se completaron 16 pruebas. En 4C la base definitiva coincidió con la de prueba por contenido BSON y configuración. Las 25 consultas académicas de SQL Server y MongoDB siguen pendientes.
+SQL Server fue validado con 187 registros ficticios en 18 tablas. MongoDB 8.0.34 se validó con 22 documentos en tres colecciones, tres validadores estrictos y 12 índices. En 4B se completaron 16 pruebas. En 4C la base definitiva coincidió con la de prueba por contenido BSON y configuración. Las diez consultas académicas de MongoDB siguen pendientes.
+
+## Consultas académicas de SQL Server
+
+La versión académica reúne **15 consultas** en cinco módulos, cuatro procedimientos almacenados, una función escalar y un trigger de control. Usa la base **HackaHub_TB2_Consultas_Academicas** y el corte del **27 de noviembre de 2026**.
+
+Se verificaron las 15 consultas, los seis casos del trigger y los seis resultados consolidados. La copia académica conservó 187 registros y 88 restricciones. El trigger controla los cambios efectivos de puntaje mediante UPDATE y no registra automáticamente el historial.
+
+[Carpeta de consultas](20_Consultas_SQL_Academicas/) · [Guía de ejecución](20_Consultas_SQL_Academicas/08_Documentacion/Guia_Ejecucion.md) · [Catálogo de consultas](20_Consultas_SQL_Academicas/08_Documentacion/Catalogo_Consultas.md)
 
 ## Reproducción
 
