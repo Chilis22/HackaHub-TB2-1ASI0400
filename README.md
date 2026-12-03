@@ -35,7 +35,7 @@ HackaHub organiza hackatones con equipos, retos, entregas versionadas y evaluaci
 ## Organización y reproducción
 
 - [01_SQL_Server](01_SQL_Server/) reúne modelos, creación, carga, consultas, objetos SQL y verificaciones.
-- [02_MongoDB](02_MongoDB/) reúne el modelo documental, la implementación, consultas y verificaciones. Los TXT son la modalidad principal en Compass y los JS ofrecen ejecución mediante archivo.
+- [02_MongoDB](02_MongoDB/) reúne el modelo documental, la implementación, consultas y verificaciones. Los comandos TXT se ejecutan en mongosh interactivo, incluido el shell de MongoDB Compass.
 - [03_Documentacion](03_Documentacion/) reúne guías, diccionario y catálogo.
 
 Sigue la [guía de SQL Server](03_Documentacion/Guia_Ejecucion_SQL_Server.md) o la [guía de MongoDB](03_Documentacion/Guia_Ejecucion_MongoDB.md) en un entorno nuevo y vacío para creación y carga. Consulta el [diccionario de datos](03_Documentacion/Diccionario_Datos.md) y el [catálogo de 25 consultas](03_Documentacion/Catalogo_Consultas.md).
