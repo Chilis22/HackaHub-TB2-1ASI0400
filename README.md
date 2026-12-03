@@ -1,41 +1,41 @@
-# HackaHub TB2 · InnovaCore
+# HackaHub — InnovaCore
 
-Proyecto académico del curso **1ASI0400 — Diseño de Base de Datos**, UPC. HackaHub modela hackatones, entregas y evaluaciones con jurados.
+**Universidad Peruana de Ciencias Aplicadas**  
+**1ASI0400 — Diseño de Base de Datos · NRC 8884**
 
-| Ubicación | Contenido |
-| --- | --- |
-| `03_SQL_Candidato/`, `04_Migraciones/`, `05_Verificacion/` | DDL SQL Server acumulado, correcciones e inventario |
-| `06_Modelos_ERD/` | Modelos relacionales editables y vistas |
-| `07_Modelo_Documental/` | Arquitectura aprobada, mapa relacional-documental, plan de consultas y guía de modelado |
-| `08_Carga_Datos_SQL/` | Lote relacional validado y verificador |
-| `12_Cierre_Modelo_Documental/` | Modelo Hackolade editable y diagrama final |
-| `13_Implementacion_MongoDB/` | Scripts de prueba, validadores, índices, lote BSON y pruebas 4B |
-| `15_Implementacion_MongoDB_Final/` | Scripts e insumos 4C, observador y guía de reproducción |
-| `20_Consultas_SQL_Academicas/` | Consultas académicas de SQL Server, objetos y pruebas |
-| `docker/` | Compose, plantilla de variables vacía e instrucciones locales |
+HackaHub organiza hackatones con equipos, retos, entregas versionadas y evaluaciones de jurados. La solución académica conserva la trazabilidad de las entregas, las rúbricas aplicadas y los resultados. SQL Server y MongoDB son dos implementaciones independientes de escenarios equivalentes.
 
-## Estado técnico
+## Integrantes
 
-SQL Server fue validado con 187 registros ficticios en 18 tablas. MongoDB 8.0.34 se validó con 22 documentos en tres colecciones, tres validadores estrictos y 12 índices. En 4B se completaron 16 pruebas. En 4C la base definitiva coincidió con la de prueba por contenido BSON y configuración. Las diez consultas académicas de MongoDB siguen pendientes.
+- Chilingano Salas Diego Yahir
+- Cusi Quispe Mathias Ivano
+- Huarancca Evangelista Duval Paul
+- Arroyo Quispe Jesus Dario
+- Leonardo Cueva Hugo Jeremy
 
-## Consultas académicas de SQL Server
+## Tecnologías y resultados
 
-La versión académica reúne **15 consultas** en cinco módulos, cuatro procedimientos almacenados, una función escalar y un trigger de control. Usa la base **HackaHub_TB2_Consultas_Academicas** y el corte del **27 de noviembre de 2026**.
+| Implementación | Herramientas | Resultados |
+| --- | --- | --- |
+| SQL Server | SQL Server 2025, SSMS, sqlcmd y ERD Editor | 18 tablas, 187 registros ficticios, 88 restricciones, 15 consultas, 4 procedimientos, 1 función y 1 trigger. |
+| MongoDB | MongoDB 8.0.34, mongosh, Compass y Hackolade | 3 colecciones, 22 documentos raíz, 3 validadores, 12 índices y 10 consultas. |
 
-Se verificaron las 15 consultas, los seis casos del trigger y los seis resultados consolidados. La copia académica conservó 187 registros y 88 restricciones. El trigger controla los cambios efectivos de puntaje mediante UPDATE y no registra automáticamente el historial.
+## Diagramas
 
-[Carpeta de consultas](20_Consultas_SQL_Academicas/) · [Guía de ejecución](20_Consultas_SQL_Academicas/08_Documentacion/Guia_Ejecucion.md) · [Catálogo de consultas](20_Consultas_SQL_Academicas/08_Documentacion/Catalogo_Consultas.md)
+### Relacional
 
-## Reproducción
+![Diagrama relacional físico](01_SQL_Server/01_Modelos/Modelo_Fisico.png)
 
-1. Para SQL Server, revisar el [resumen de validación](08_Carga_Datos_SQL/Resumen_Validacion_Carga_SQL.md) y seguir el [plan de carga](08_Carga_Datos_SQL/Plan_Carga_Datos_TB2.md) en una base de prueba autorizada.
-2. Para MongoDB, preparar Docker siguiendo [la guía del entorno](docker/README_DOCKER.md). Las credenciales se configuran en un archivo local ignorado.
-3. Preparar `hackahub_tb2_prueba` con la [guía 4B](13_Implementacion_MongoDB/documentacion/Guia_Ejecucion_4B.md). Las pruebas de validación se ejecutan en esa base.
-4. Para 4C, usar las copias ya incluidas en el repositorio. Omitir el paso de regeneración histórica con `preparar_copias.py` de la [guía 4C](15_Implementacion_MongoDB_Final/Guia_Reproduccion_MongoDB.md). Crear el directorio local `15_Implementacion_MongoDB_Final/evidencias` y verificar las copias del contenedor contra `Get-FileHash` de los archivos locales. Ejecutar la secuencia bajo autorización explícita y solo con la base definitiva ausente. La verificación necesita la base de prueba en la misma instancia. El lote MongoDB se materializa sin conexión a SQL Server.
+[Diagrama lógico](01_SQL_Server/01_Modelos/Modelo_Logico.png) · [Modelo lógico editable](01_SQL_Server/01_Modelos/Modelo_Logico.erd.json) · [Modelo físico editable](01_SQL_Server/01_Modelos/Modelo_Fisico.erd.json)
 
-Las herramientas históricas de preparación y auditoría estática, incluidas `verificaciones/estatica.cjs` y `preparar_fuente.py`, quedan fuera de la distribución del repositorio. La reproducción utiliza los scripts y lotes BSON ya preparados y verificados.
+### Documental
 
-## Versionado
+![Diagrama documental](02_MongoDB/01_Modelo_Documental/HackaHub_TB2_Diagrama_Documental_Final.png)
 
-Usar mensajes breves con el formato `tipo(alcance): descripción`. Revisar el diff en staging antes de confirmar y excluir credenciales, archivos locales y auditorías intermedias.
+## Organización y reproducción
 
+- [01_SQL_Server](01_SQL_Server/) reúne modelos, creación, carga, consultas, objetos SQL y verificaciones.
+- [02_MongoDB](02_MongoDB/) reúne el modelo documental, la implementación, consultas y verificaciones. Los TXT son la modalidad principal en Compass y los JS ofrecen ejecución mediante archivo.
+- [03_Documentacion](03_Documentacion/) reúne guías, diccionario y catálogo.
+
+Sigue la [guía de SQL Server](03_Documentacion/Guia_Ejecucion_SQL_Server.md) o la [guía de MongoDB](03_Documentacion/Guia_Ejecucion_MongoDB.md) en un entorno nuevo y vacío para creación y carga. Consulta el [diccionario de datos](03_Documentacion/Diccionario_Datos.md) y el [catálogo de 25 consultas](03_Documentacion/Catalogo_Consultas.md).

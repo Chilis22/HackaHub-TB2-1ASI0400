@@ -1,0 +1,108 @@
+{
+  "counts": {
+    "hackathons": {
+      "$numberInt": "3"
+    },
+    "proyectos": {
+      "$numberInt": "5"
+    },
+    "asignaciones": {
+      "$numberInt": "14"
+    },
+    "retos": {
+      "$numberInt": "5"
+    },
+    "participaciones": {
+      "$numberInt": "19"
+    },
+    "fases": {
+      "$numberInt": "6"
+    },
+    "requisitos": {
+      "$numberInt": "7"
+    },
+    "rubricas": {
+      "$numberInt": "6"
+    },
+    "criterios": {
+      "$numberInt": "12"
+    },
+    "personas": {
+      "$numberInt": "18"
+    },
+    "equipos": {
+      "$numberInt": "5"
+    },
+    "integrantes": {
+      "$numberInt": "10"
+    },
+    "grupos": {
+      "$numberInt": "7"
+    },
+    "versiones": {
+      "$numberInt": "9"
+    },
+    "recursos": {
+      "$numberInt": "16"
+    },
+    "snapshots": {
+      "$numberInt": "14"
+    },
+    "criteriosSnapshot": {
+      "$numberInt": "28"
+    },
+    "evaluaciones": {
+      "$numberInt": "14"
+    },
+    "calificaciones": {
+      "$numberInt": "25"
+    },
+    "historial": {
+      "$numberInt": "7"
+    },
+    "resultados": {
+      "$numberInt": "6"
+    }
+  },
+  "late": {
+    "$numberInt": "1"
+  },
+  "results": [
+    {
+      "resultadoSql": {
+        "$numberInt": "3"
+      },
+      "puntaje": "76.2000"
+    },
+    {
+      "resultadoSql": {
+        "$numberInt": "4"
+      },
+      "puntaje": "79.2000"
+    },
+    {
+      "resultadoSql": {
+        "$numberInt": "5"
+      },
+      "puntaje": "82.2000"
+    },
+    {
+      "resultadoSql": {
+        "$numberInt": "1"
+      },
+      "puntaje": "80.2000"
+    },
+    {
+      "resultadoSql": {
+        "$numberInt": "2"
+      },
+      "puntaje": "83.2000"
+    },
+    {
+      "resultadoSql": {
+        "$numberInt": "6"
+      },
+      "puntaje": "78.2000"
+    }
+  ]
+}

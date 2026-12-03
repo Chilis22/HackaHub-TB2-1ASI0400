@@ -1,0 +1,178 @@
+[
+  {
+    "name": "evaluaciones",
+    "indexes": [
+      {
+        "v": {
+          "$numberInt": "2"
+        },
+        "key": {
+          "_id": {
+            "$numberInt": "1"
+          }
+        },
+        "name": "_id_"
+      },
+      {
+        "v": {
+          "$numberInt": "2"
+        },
+        "key": {
+          "hackathonId": {
+            "$numberInt": "1"
+          },
+          "juradoParticipacionSql": {
+            "$numberInt": "1"
+          },
+          "evaluacion.estado": {
+            "$numberInt": "1"
+          }
+        },
+        "name": "ix_evento_jurado_estado"
+      },
+      {
+        "v": {
+          "$numberInt": "2"
+        },
+        "key": {
+          "asignacionSql": {
+            "$numberInt": "1"
+          }
+        },
+        "name": "uq_asignacion_sql",
+        "unique": true
+      },
+      {
+        "v": {
+          "$numberInt": "2"
+        },
+        "key": {
+          "evaluacion.evaluacionSql": {
+            "$numberInt": "1"
+          }
+        },
+        "name": "uq_evaluacion_sql",
+        "unique": true,
+        "partialFilterExpression": {
+          "evaluacion.evaluacionSql": {
+            "$type": "int"
+          }
+        }
+      },
+      {
+        "v": {
+          "$numberInt": "2"
+        },
+        "key": {
+          "proyectoId": {
+            "$numberInt": "1"
+          },
+          "faseSql": {
+            "$numberInt": "1"
+          },
+          "juradoParticipacionSql": {
+            "$numberInt": "1"
+          }
+        },
+        "name": "uq_proyecto_fase_jurado",
+        "unique": true
+      }
+    ]
+  },
+  {
+    "name": "hackathons",
+    "indexes": [
+      {
+        "v": {
+          "$numberInt": "2"
+        },
+        "key": {
+          "_id": {
+            "$numberInt": "1"
+          }
+        },
+        "name": "_id_"
+      },
+      {
+        "v": {
+          "$numberInt": "2"
+        },
+        "key": {
+          "estado": {
+            "$numberInt": "1"
+          },
+          "inscripcion.inicio": {
+            "$numberInt": "1"
+          }
+        },
+        "name": "ix_estado_inicio"
+      },
+      {
+        "v": {
+          "$numberInt": "2"
+        },
+        "key": {
+          "hackathonSql": {
+            "$numberInt": "1"
+          }
+        },
+        "name": "uq_hackathon_sql",
+        "unique": true
+      }
+    ]
+  },
+  {
+    "name": "proyectos",
+    "indexes": [
+      {
+        "v": {
+          "$numberInt": "2"
+        },
+        "key": {
+          "_id": {
+            "$numberInt": "1"
+          }
+        },
+        "name": "_id_"
+      },
+      {
+        "v": {
+          "$numberInt": "2"
+        },
+        "key": {
+          "hackathonId": {
+            "$numberInt": "1"
+          },
+          "estado": {
+            "$numberInt": "1"
+          }
+        },
+        "name": "ix_evento_estado"
+      },
+      {
+        "v": {
+          "$numberInt": "2"
+        },
+        "key": {
+          "equipo.equipoSql": {
+            "$numberInt": "1"
+          }
+        },
+        "name": "uq_equipo_sql",
+        "unique": true
+      },
+      {
+        "v": {
+          "$numberInt": "2"
+        },
+        "key": {
+          "proyectoSql": {
+            "$numberInt": "1"
+          }
+        },
+        "name": "uq_proyecto_sql",
+        "unique": true
+      }
+    ]
+  }
+]

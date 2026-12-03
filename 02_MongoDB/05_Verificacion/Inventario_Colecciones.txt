@@ -1,0 +1,23 @@
+[
+  {
+    "name": "evaluaciones",
+    "type": "collection",
+    "count": {
+      "$numberInt": "14"
+    }
+  },
+  {
+    "name": "hackathons",
+    "type": "collection",
+    "count": {
+      "$numberInt": "3"
+    }
+  },
+  {
+    "name": "proyectos",
+    "type": "collection",
+    "count": {
+      "$numberInt": "5"
+    }
+  }
+]

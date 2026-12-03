@@ -1,0 +1,6 @@
+// Crear las tres colecciones del modelo.
+use hackahub_tb2_academica
+
+db.createCollection("hackathons");
+db.createCollection("proyectos");
+db.createCollection("evaluaciones");
